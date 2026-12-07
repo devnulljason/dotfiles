@@ -14,6 +14,10 @@ end
 set -l cols (tput cols)
 set -gx MANWIDTH (math "min($cols-10-$cols%5, 100)")
 
+if type -q go
+    fish_add_path (go env GOBIN)
+end
+
 set -l local_bin $HOME/.local/bin
 if test -d $local_bin
     fish_add_path $local_bin
